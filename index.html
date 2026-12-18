@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đất lành Đà Nẵng | Hành trình khám phá</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+  --green:#234b39;
+  --green2:#477653;
+  --light:#e9f0e5;
+  --cream:#f6f4eb;
+  --white:#fffefa;
+  --gold:#e3bd6d;
+  --ink:#293b30;
+  --muted:#748075;
+  --border:#e4e8dc;
+  --shadow:0 10px 30px rgba(30,65,43,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Be Vietnam Pro',sans-serif;
+  color:var(--ink);background:var(--cream);line-height:1.75;
+}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{
+  height:70px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;background:var(--white);
+  position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green)}
+.logo{
+  width:42px;height:42px;border-radius:14px;background:var(--green);
+  display:grid;place-items:center;color:white;font-size:22px;
+}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+.top-btn{
+  background:var(--green);color:white;border:0;border-radius:12px;
+  padding:10px 17px;font-size:12px;font-weight:700;
+}
+.hero{
+  min-height:490px;padding:80px 9%;display:flex;align-items:center;
+  color:white;position:relative;overflow:hidden;
+  background:linear-gradient(115deg,#183b2e,#315e43 65%,#81996b);
+}
+.hero:after{
+  content:"";position:absolute;width:440px;height:440px;
+  border:1px solid #ffffff35;border-radius:50%;right:-70px;top:40px;
+  box-shadow:0 0 0 45px #ffffff0b,0 0 0 90px #ffffff08;
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#e9d49e;font-weight:700}
+.hero h1{
+  font:800 clamp(45px,7vw,78px)/1.12 'Playfair Display',serif;
+  margin:20px 0;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:620px;color:#e0e9df;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-actions button{
+  border:0;border-radius:12px;padding:13px 20px;font-weight:700;
+}
+.primary{background:var(--gold);color:#263b2e}
+.secondary{background:transparent;color:white;border:1px solid #ffffff80!important}
+.layout{
+  max-width:1450px;margin:auto;padding:35px 4%;
+  display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;
+}
+.sidebar{
+  position:sticky;top:90px;align-self:start;background:var(--white);
+  border:1px solid var(--border);border-radius:20px;padding:17px;
+  box-shadow:var(--shadow);
+}
+.side-title{
+  color:var(--muted);font-size:10px;font-weight:800;
+  letter-spacing:2px;margin:5px 10px 13px;
+}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:11px;
+  padding:11px 12px;margin:3px 0;border:0;border-radius:11px;
+  text-align:left;background:transparent;color:#647267;
+  font-size:12px;font-weight:600;transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{background:var(--light);color:var(--green)}
+.nav-btn.active{font-weight:800}
+.nav-btn span{font-size:17px;width:23px}
+.side-note{
+  margin-top:17px;padding:14px;background:#f1f1e5;
+  border-radius:13px;font-size:11px;color:#647267;
+}
+main{min-width:0}
+.page{display:none;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.heading{margin-bottom:25px}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--green2);font-weight:800}
+.heading h2{
+  font:700 clamp(29px,4vw,42px)/1.2 'Playfair Display',serif;
+  color:var(--green);margin:9px 0 12px;
+}
+.heading p{font-size:13px;color:var(--muted);max-width:800px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{
+  background:var(--white);border:1px solid var(--border);
+  padding:21px;border-radius:17px;box-shadow:var(--shadow);
+}
+.card h3{font-size:15px;color:var(--green);margin:8px 0}
+.card p{font-size:12px;color:#68766c}
+.card-icon{font-size:27px}
+.tag{
+  display:inline-block;background:var(--light);color:var(--green2);
+  border-radius:20px;padding:4px 9px;font-size:9px;font-weight:800;
+}
+.subheading{font-size:19px;color:var(--green);margin:26px 0 13px}
+.info{
+  padding:17px 20px;background:#fff7e5;border-left:4px solid var(--gold);
+  border-radius:0 13px 13px 0;margin:19px 0;font-size:12px;color:#66624f;
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{
+  padding:19px 10px;background:var(--green);color:white;
+  text-align:center;border-radius:15px;
+}
+.stat strong{display:block;font-size:22px;color:var(--gold)}
+.stat span{font-size:10px;color:#e0e9df}
+.list{padding-left:20px;font-size:12px;color:#647267}
+.list li{margin:9px 0}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#edf1e7;color:var(--green);padding:5px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.callout{
+  padding:25px;border-radius:18px;
+  background:linear-gradient(115deg,#234b39,#527d57);
+  color:white;margin:22px 0;
+}
+.callout h3{font:700 24px 'Playfair Display',serif;margin-bottom:8px}
+.callout p{font-size:12px;color:#e2e9df}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:500px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--light);color:var(--green)}
+.table-wrap{overflow-x:auto;border-radius:14px;background:var(--white);border:1px solid var(--border)}
+.bar{height:10px;border-radius:20px;background:#e8ebdf;overflow:hidden;margin-top:5px}
+.bar div{height:100%;background:linear-gradient(90deg,#315d40,#a4bd78)}
+.bar-item{margin:13px 0;font-size:11px}
+.bar-item label{display:flex;justify-content:space-between}
+
+/* GAME */
+.game{
+  background:var(--white);border:1px solid var(--border);
+  padding:23px;border-radius:19px;box-shadow:var(--shadow);
+}
+.game-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:var(--green)}
+.progress{height:8px;background:#e8eadf;border-radius:20px;margin:15px 0 22px;overflow:hidden}
+.progress div{height:100%;background:var(--green2);width:0;transition:.3s}
+.question{font-size:17px;font-weight:800;color:var(--green);margin-bottom:17px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{
+  border:1px solid var(--border);border-radius:12px;padding:13px;
+  text-align:left;background:white;font-size:12px;color:var(--ink);
+}
+.answer:hover:not(:disabled){border-color:var(--green2);background:#f3f6ee}
+.answer.correct{background:#e4f3e5;border-color:#58a46a;color:#245d31}
+.answer.wrong{background:#fff0e9;border-color:#d98b70;color:#8c432d}
+.feedback{display:none;margin-top:15px;padding:13px;background:#f0f3e9;border-radius:12px;font-size:12px}
+.feedback.show{display:block}
+.game-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.game-bottom button,.restart{
+  border:0;background:var(--green);color:white;padding:11px 17px;
+  border-radius:11px;font-size:12px;font-weight:700;
+}
+.game-bottom button:disabled{opacity:.4;cursor:not-allowed}
+.score-result{text-align:center;padding:25px 5px}
+.score-result h3{font:700 28px 'Playfair Display',serif;color:var(--green)}
+.score-number{font-size:48px;font-weight:800;color:var(--green)}
+.score-result p{font-size:12px;color:var(--muted);margin:10px 0 20px}
+
+/* TEAM */
+.team-card{text-align:center;position:relative;overflow:hidden}
+.team-avatar{
+  width:66px;height:66px;border-radius:50%;margin:0 auto 12px;
+  background:var(--light);display:grid;place-items:center;font-size:29px;
+  border:2px solid #d9e5d5;
+}
+.leader{border:2px solid #d8b75e}
+.leader-badge{
+  position:absolute;top:12px;right:12px;background:#fff1c9;
+  color:#87621d;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800;
+}
+.team-card h3{margin:5px 0}
+.team-card p{font-size:11px}
+.team-intro{
+  background:#edf2e8;padding:22px;border-radius:16px;margin-bottom:18px;
+  text-align:center;
+}
+.team-intro h3{font:700 24px 'Playfair Display',serif;color:var(--green)}
+.team-intro p{font-size:12px;color:var(--muted);margin-top:7px}
+.team-number{font-size:11px;color:var(--green2);font-weight:800;margin-top:10px}
+
+/* FOOTER */
+footer{background:#193c2e;color:white;text-align:center;padding:34px 7%;margin-top:35px}
+footer h3{font:700 25px 'Playfair Display',serif}
+footer p{font-size:11px;color:#c6d5c5;margin-top:8px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr;padding:20px 4%}
+ .sidebar{position:static;padding:10px}
+ .side-title,.side-note{display:none}
+ .nav-list{display:flex;overflow-x:auto;gap:4px}
+ .nav-btn{width:auto;white-space:nowrap;padding:9px 11px}
+}
+@media(max-width:560px){
+ .hero{padding:60px 7%;min-height:430px}
+ .hero h1{font-size:46px}
+ .grid,.answers{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .card{padding:17px}
+ .game{padding:16px}
+ .topbar{padding:0 4%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" onclick="go('overview');return false">
+    <div class="logo">🌱</div>
+    <div>ĐẤT LÀNH ĐÀ NẴNG<small>KHÁM PHÁ TÀI NGUYÊN ĐẤT</small></div>
+  </a>
+  <button class="top-btn" onclick="go('game')">🎮 Chơi thử thách</button>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="eyebrow">LOCAL EDUCATION • GRADE 7</div>
+    <h1>Đất lành<br><span>Đà Nẵng</span></h1>
+    <p>
+      Mỗi vùng đất đều mang trong mình một câu chuyện.
+      Cùng khám phá đặc điểm, giá trị, những thách thức
+      và giải pháp bảo vệ tài nguyên đất trên mảnh đất Đà Nẵng.
+    </p>
+    <div class="hero-actions">
+      <button class="primary" onclick="go('overview')">Bắt đầu khám phá →</button>
+      <button class="secondary" onclick="go('game')">Thử thách kiến thức</button>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-title">DANH MỤC KHÁM PHÁ</div>
+  <div class="nav-list">
+    <button class="nav-btn active" data-id="overview" onclick="go('overview')"><span>🌏</span>Tổng quan</button>
+    <button class="nav-btn" data-id="landscape" onclick="go('landscape')"><span>⛰️</span>Đặc điểm địa hình</button>
+    <button class="nav-btn" data-id="soil" onclick="go('soil')"><span>🪨</span>Các nhóm đất</button>
+    <button class="nav-btn" data-id="value" onclick="go('value')"><span>🌾</span>Vai trò của đất</button>
+    <button class="nav-btn" data-id="issues" onclick="go('issues')"><span>⚠️</span>Thực trạng</button>
+    <button class="nav-btn" data-id="protect" onclick="go('protect')"><span>🌿</span>Giải pháp bảo vệ</button>
+    <button class="nav-btn" data-id="game" onclick="go('game')"><span>🎮</span>Góc trò chơi</button>
+    <button class="nav-btn" data-id="team" onclick="go('team')"><span>👥</span>Về nhóm</button>
+    <button class="nav-btn" data-id="sources" onclick="go('sources')"><span>📚</span>Tài liệu tham khảo</button>
+  </div>
+  <div class="side-note">
+    <b>💡 Góc kiến thức</b><br>
+    Đất là nền tảng của nhiều hệ sinh thái và hoạt động sản xuất. Bảo vệ đất chính là bảo vệ tương lai.
+  </div>
+</aside>
+
+<main>
+
+<!-- 1 TONG QUAN -->
+<section class="page active" id="overview">
+  <div class="heading">
+    <div class="kicker">01 / TỔNG QUAN</div>
+    <h2>Mảnh đất Đà Nẵng – Đa dạng và giàu tiềm năng</h2>
+    <p>Đất là một trong những tài nguyên thiên nhiên quan trọng, gắn liền với đời sống, sản xuất và sự phát triển của thành phố.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>11.859,59</strong><span>km² diện tích tự nhiên thành phố mới</span></div>
+    <div class="stat"><strong>3</strong><span>không gian địa hình tiêu biểu</span></div>
+    <div class="stat"><strong>Đa dạng</strong><span>các nhóm đất tự nhiên</span></div>
+  </div>
+  <div class="info"><b>📌 Lưu ý:</b> Từ ngày 1/7/2025, thành phố Đà Nẵng mới được hình thành trên cơ sở hợp nhất thành phố Đà Nẵng và tỉnh Quảng Nam. Các số liệu tổng quan ở đây theo phạm vi thành phố mới.</div>
+  <h3 class="subheading">Tài nguyên đất là gì?</h3>
+  <div class="card">
+    <p>Tài nguyên đất là phần đất tự nhiên có khả năng phục vụ đời sống và hoạt động của con người. Đất được hình thành qua quá trình phong hóa đá, phân hủy chất hữu cơ và tác động lâu dài của khí hậu, sinh vật, địa hình, nước và thời gian.</p>
+    <p style="margin-top:10px">Đất cung cấp không gian sinh sống, môi trường phát triển cho thực vật, nguồn dinh dưỡng cho cây trồng và mặt bằng cho nhiều hoạt động kinh tế – xã hội.</p>
+  </div>
+  <h3 class="subheading">Ba không gian đất tiêu biểu</h3>
+  <div class="grid">
+    <div class="card"><div class="card-icon">⛰️</div><span class="tag">MIỀN NÚI</span><h3>Đất vùng núi và gò đồi</h3><p>Phân bố rộng ở phía tây, có nhiều đất đỏ vàng và đất mùn vàng đỏ.</p></div>
+    <div class="card"><div class="card-icon">🌾</div><span class="tag">ĐỒNG BẰNG</span><h3>Đất vùng thấp</h3><p>Gắn với thung lũng, ven sông; có đất phù sa và một số đất chịu ảnh hưởng mặn, phèn.</p></div>
+    <div class="card"><div class="card-icon">🏖️</div><span class="tag">VEN BIỂN</span><h3>Đất cồn cát</h3><p>Có thành phần nhiều cát, thường thoát nước nhanh và giữ nước kém.</p></div>
+    <div class="card"><div class="card-icon">🌍</div><span class="tag">ĐẶC TRƯNG</span><h3>Tính đa dạng</h3><p>Địa hình, đá mẹ, khí hậu và nguồn nước tạo nên nhiều nhóm đất khác nhau.</p></div>
+  </div>
+</section>
+
+<!-- 2 DIA HINH -->
+<section class="page" id="landscape">
+  <div class="heading">
+    <div class="kicker">02 / ĐẶC ĐIỂM ĐỊA HÌNH</div>
+    <h2>Địa hình tạo nên sự phân hóa của đất</h2>
+    <p>Địa hình ảnh hưởng lớn đến quá trình hình thành, phân bố và đặc điểm của từng loại đất.</p>
+  </div>
+  <div class="callout"><h3>Từ miền núi đến đồng bằng và biển</h3><p>Không gian tự nhiên của Đà Nẵng mới trải dài từ khu vực miền núi phía tây đến đồng bằng và ven biển phía đông. Sự thay đổi địa hình góp phần tạo nên bức tranh thổ nhưỡng phong phú.</p></div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">🏔️</div><h3>Miền núi và gò đồi</h3><p>Địa hình cao, bị chia cắt bởi nhiều sông suối và sườn dốc. Đất thường được hình thành từ quá trình phong hóa đá mẹ tại chỗ.</p><div class="pills"><span class="pill">Đất đỏ vàng</span><span class="pill">Đất mùn vàng đỏ</span></div></div>
+    <div class="card"><div class="card-icon">🌾</div><h3>Đồng bằng và thung lũng</h3><p>Địa hình tương đối bằng phẳng, nhiều nơi được bồi đắp bởi phù sa sông. Thuận lợi cho một số hoạt động trồng trọt.</p><div class="pills"><span class="pill">Đất phù sa</span><span class="pill">Đất mặn</span></div></div>
+    <div class="card"><div class="card-icon">🌊</div><h3>Dải ven biển</h3><p>Có bãi biển, cồn cát và các vùng đất chịu ảnh hưởng của gió, nước biển. Một số nơi có đất cát giữ ẩm hạn chế.</p><div class="pills"><span class="pill">Đất cồn cát</span><span class="pill">Đất ven biển</span></div></div>
+    <div class="card"><div class="card-icon">💧</div><h3>Thung lũng và ven sông</h3><p>Vật liệu đất được vận chuyển và bồi tụ bởi dòng chảy. Trầm tích góp phần tạo nên đất phù sa.</p><div class="pills"><span class="pill">Trầm tích</span><span class="pill">Phù sa</span></div></div>
+  </div>
+  <h3 class="subheading">Những yếu tố ảnh hưởng đến sự hình thành đất</h3>
+  <div class="card"><ul class="list">
+    <li><b>Địa hình:</b> Độ cao và độ dốc ảnh hưởng đến rửa trôi, xói mòn và tích tụ vật liệu.</li>
+    <li><b>Đá mẹ:</b> Thành phần đá ban đầu ảnh hưởng đến khoáng vật của đất.</li>
+    <li><b>Khí hậu:</b> Nhiệt độ và lượng mưa tác động đến phong hóa và quá trình hình thành đất.</li>
+    <li><b>Sinh vật:</b> Thực vật và vi sinh vật góp phần bổ sung, phân giải chất hữu cơ.</li>
+    <li><b>Nước:</b> Nước sông, nước ngầm và nước biển ảnh hưởng đến bồi tụ và độ mặn.</li>
+  </ul></div>
+</section>
+
+<!-- 3 NHOM DAT -->
+<section class="page" id="soil">
+  <div class="heading">
+    <div class="kicker">03 / CÁC NHÓM ĐẤT</div>
+    <h2>Khám phá những loại đất tiêu biểu</h2>
+    <p>Mỗi nhóm đất có đặc điểm riêng và phù hợp với những điều kiện sử dụng khác nhau.</p>
+  </div>
+  <div class="card">
+    <h3>📊 Một số nhóm đất theo diện tích thống kê</h3>
+    <p>Số liệu tham khảo từ thông tin tài nguyên thiên nhiên được công bố cho thành phố Đà Nẵng mới.</p>
+    <div class="bar-item"><label><span>Đất đỏ vàng</span><b>865.671 ha</b></label><div class="bar"><div style="width:100%"></div></div></div>
+    <div class="bar-item"><label><span>Đất mùn vàng đỏ</span><b>93.555 ha</b></label><div class="bar"><div style="width:10.8%"></div></div></div>
+    <div class="bar-item"><label><span>Đất phù sa không nhiễm mặn</span><b>66.280 ha</b></label><div class="bar"><div style="width:7.65%"></div></div></div>
+    <div class="bar-item"><label><span>Đất cồn cát ven biển</span><b>43.101 ha</b></label><div class="bar"><div style="width:4.98%"></div></div></div>
+    <div class="bar-item"><label><span>Đất xám</span><b>40.057 ha</b></label><div class="bar"><div style="width:4.63%"></div></div></div>
+    <p style="font-size:10px;color:var(--muted)">Các thanh biểu thị tương quan diện tích với nhóm đất đỏ vàng.</p>
+  </div>
+  <h3 class="subheading">Tìm hiểu từng nhóm đất</h3>
+  <div class="grid">
+    <div class="card"><div class="card-icon">🟤</div><span class="tag">VÙNG NÚI – GÒ ĐỒI</span><h3>Đất đỏ vàng</h3><p>Chiếm diện tích lớn trong thống kê. Thường có màu đỏ hoặc vàng do sự tích tụ tương đối của các hợp chất sắt và nhôm trong quá trình hình thành.</p><p style="margin-top:9px"><b>Giá trị:</b> Có thể sử dụng cho lâm nghiệp và một số cây trồng phù hợp nếu được quản lý đúng cách.</p></div>
+    <div class="card"><div class="card-icon">🍂</div><span class="tag">KHU VỰC NÚI</span><h3>Đất mùn vàng đỏ</h3><p>Gắn với điều kiện địa hình và khí hậu vùng núi. Có sự tham gia của chất hữu cơ tích tụ từ thảm thực vật.</p><p style="margin-top:9px"><b>Giá trị:</b> Có ý nghĩa đối với thảm thực vật tự nhiên và hệ sinh thái rừng.</p></div>
+    <div class="card"><div class="card-icon">🌾</div><span class="tag">VÙNG ĐỒNG BẰNG</span><h3>Đất phù sa</h3><p>Được hình thành từ vật liệu phù sa do sông vận chuyển và bồi đắp. Đặc tính thay đổi theo vị trí và thành phần trầm tích.</p><p style="margin-top:9px"><b>Giá trị:</b> Nhiều nơi thích hợp với trồng lúa, rau màu và cây nông nghiệp.</p></div>
+    <div class="card"><div class="card-icon">🏖️</div><span class="tag">VEN BIỂN</span><h3>Đất cồn cát</h3><p>Thành phần có nhiều hạt cát, thường thoát nước nhanh và giữ nước, chất dinh dưỡng kém hơn nhiều loại đất khác.</p><p style="margin-top:9px"><b>Giá trị:</b> Có thể dùng cho một số cây trồng phù hợp, cần bảo vệ trước gió và cát bay.</p></div>
+    <div class="card"><div class="card-icon">🧂</div><span class="tag">VÙNG CHỊU ẢNH HƯỞNG NƯỚC MẶN</span><h3>Đất mặn</h3><p>Chứa lượng muối hòa tan tương đối cao, có thể gây khó khăn cho sự sinh trưởng của nhiều loại cây trồng.</p><p style="margin-top:9px"><b>Giá trị:</b> Cần lựa chọn cây trồng và phương thức sử dụng phù hợp.</p></div>
+    <div class="card"><div class="card-icon">🌧️</div><span class="tag">MỘT SỐ VÙNG TRŨNG</span><h3>Đất phèn mặn</h3><p>Chịu ảnh hưởng của muối và các hợp chất phèn. Việc sử dụng cần chú ý điều kiện nước và cải tạo đất.</p><p style="margin-top:9px"><b>Giá trị:</b> Cần quản lý phù hợp để hạn chế suy thoái.</p></div>
+  </div>
+  <h3 class="subheading">Bảng tổng hợp diện tích</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nhóm đất</th><th>Diện tích (ha)</th></tr></thead>
+    <tbody>
+      <tr><td>Đất đỏ vàng</td><td>865.671</td></tr>
+      <tr><td>Đất mùn vàng đỏ</td><td>93.555</td></tr>
+      <tr><td>Đất dốc tụ</td><td>10.920</td></tr>
+      <tr><td>Đất xói mòn trơ sỏi đá</td><td>5.436</td></tr>
+      <tr><td>Đất phù sa không nhiễm mặn</td><td>66.280</td></tr>
+      <tr><td>Đất mặn</td><td>14.383</td></tr>
+      <tr><td>Đất phèn mặn</td><td>1.913</td></tr>
+      <tr><td>Đất cồn cát ven biển</td><td>43.101</td></tr>
+      <tr><td>Đất xám</td><td>40.057</td></tr>
+      <tr><td>Đất đen</td><td>464</td></tr>
+    </tbody>
+  </table></div>
+  <div class="info"><b>🔎 Ghi nhớ:</b> Không phải mọi loại đất đều phù hợp với cùng một mục đích sử dụng. Cần căn cứ đặc điểm thực tế của từng khu vực.</div>
+</section>
+
+<!-- 4 VAI TRO -->
+<section class="page" id="value">
+  <div class="heading">
+    <div class="kicker">04 / GIÁ TRỊ CỦA TÀI NGUYÊN ĐẤT</div>
+    <h2>Đất – nền tảng của đời sống và sản xuất</h2>
+    <p>Tài nguyên đất có vai trò quan trọng đối với phát triển kinh tế, bảo vệ môi trường và ổn định đời sống người dân.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">🌾</div><h3>Nông nghiệp</h3><p>Đất là tư liệu sản xuất đặc biệt, cung cấp môi trường để trồng lúa, rau màu, cây ăn quả và nhiều loại cây nông nghiệp.</p></div>
+    <div class="card"><div class="card-icon">🌳</div><h3>Lâm nghiệp</h3><p>Đất là môi trường sinh trưởng của cây rừng, góp phần duy trì thảm thực vật, bảo vệ nguồn nước và hạn chế xói mòn.</p></div>
+    <div class="card"><div class="card-icon">🏘️</div><h3>Xây dựng và đô thị</h3><p>Đất cung cấp mặt bằng cho nhà ở, trường học, bệnh viện, đường giao thông và công trình hạ tầng.</p></div>
+    <div class="card"><div class="card-icon">🏭</div><h3>Công nghiệp</h3><p>Đất được sử dụng để bố trí nhà máy, khu công nghiệp, cơ sở sản xuất và các công trình phục vụ kinh tế.</p></div>
+    <div class="card"><div class="card-icon">🏞️</div><h3>Du lịch</h3><p>Cảnh quan núi, đồng bằng, bãi biển và vùng đất tự nhiên góp phần tạo nên giá trị du lịch địa phương.</p></div>
+    <div class="card"><div class="card-icon">🦋</div><h3>Môi trường</h3><p>Đất là nơi sống của nhiều sinh vật, tham gia chu trình dinh dưỡng, điều hòa nước và duy trì cân bằng sinh thái.</p></div>
+  </div>
+  <h3 class="subheading">Đất gắn với những hoạt động nào ở Đà Nẵng?</h3>
+  <div class="card"><ul class="list">
+    <li><b>Khu vực nông thôn:</b> Trồng trọt, chăn nuôi và sản xuất nông nghiệp.</li>
+    <li><b>Khu vực miền núi:</b> Rừng, cây trồng lâm nghiệp và sinh kế người dân.</li>
+    <li><b>Khu vực đô thị:</b> Nhà ở, giao thông, trường học, công viên và công trình công cộng.</li>
+    <li><b>Khu vực ven biển:</b> Dân cư, dịch vụ du lịch và các hoạt động kinh tế ven biển.</li>
+  </ul></div>
+  <div class="callout"><h3>Đất có giới hạn – nhu cầu sử dụng ngày càng tăng</h3><p>Đất không thể được phục hồi hoàn toàn trong thời gian ngắn. Vì vậy, sử dụng hợp lý và tiết kiệm tài nguyên đất có ý nghĩa đặc biệt quan trọng.</p></div>
+</section>
+
+<!-- 5 THUC TRANG -->
+<section class="page" id="issues">
+  <div class="heading">
+    <div class="kicker">05 / THỰC TRẠNG</div>
+    <h2>Những thách thức đối với tài nguyên đất</h2>
+    <p>Bên cạnh giá trị to lớn, tài nguyên đất đang chịu nhiều sức ép từ tự nhiên và hoạt động của con người.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">⛰️</div><span class="tag">TỰ NHIÊN</span><h3>Xói mòn và sạt lở đất</h3><p>Mưa lớn, địa hình dốc và việc mất lớp phủ thực vật có thể làm đất bị rửa trôi, sạt lở, giảm độ phì.</p></div>
+    <div class="card"><div class="card-icon">🗑️</div><span class="tag">CON NGƯỜI</span><h3>Ô nhiễm đất</h3><p>Rác thải sinh hoạt, chất thải sản xuất và việc sử dụng hóa chất không hợp lý có nguy cơ làm suy giảm chất lượng đất.</p></div>
+    <div class="card"><div class="card-icon">🏗️</div><span class="tag">ĐÔ THỊ HÓA</span><h3>Thu hẹp đất nông nghiệp</h3><p>Mở rộng đô thị, xây dựng hạ tầng và các công trình có thể làm thay đổi mục đích sử dụng đất.</p></div>
+    <div class="card"><div class="card-icon">🌵</div><span class="tag">SUY THOÁI</span><h3>Đất bạc màu, khô cằn</h3><p>Canh tác thiếu hợp lý, thiếu bổ sung chất hữu cơ và xói mòn kéo dài có thể làm đất giảm độ phì.</p></div>
+    <div class="card"><div class="card-icon">🌊</div><span class="tag">KHÍ HẬU</span><h3>Ngập úng và xâm nhập mặn</h3><p>Mưa lớn, lũ lụt và tác động của nước biển có thể làm thay đổi tính chất đất ở một số khu vực.</p></div>
+    <div class="card"><div class="card-icon">🚜</div><span class="tag">SỬ DỤNG ĐẤT</span><h3>Khai thác chưa hợp lý</h3><p>Sử dụng đất không phù hợp với đặc điểm tự nhiên có thể gây lãng phí tài nguyên và làm giảm khả năng phục hồi.</p></div>
+  </div>
+  <h3 class="subheading">Hậu quả nếu đất không được bảo vệ</h3>
+  <div class="card"><ul class="list">
+    <li>Giảm độ phì nhiêu, ảnh hưởng năng suất và chất lượng nông sản.</li>
+    <li>Gia tăng nguy cơ xói mòn, sạt lở và bồi lấp sông suối.</li>
+    <li>Ảnh hưởng đến nguồn nước, sinh vật và sức khỏe cộng đồng.</li>
+    <li>Làm mất cân bằng sinh thái và giảm chất lượng cảnh quan tự nhiên.</li>
+    <li>Gây khó khăn cho phát triển kinh tế – xã hội lâu dài.</li>
+  </ul></div>
+  <div class="info"><b>⚠️ Lưu ý:</b> Đây là những nguy cơ cần quan tâm trong quản lý tài nguyên đất. Mức độ tác động thực tế khác nhau tùy từng địa điểm.</div>
+</section>
+
+<!-- 6 GIAI PHAP -->
+<section class="page" id="protect">
+  <div class="heading">
+    <div class="kicker">06 / GIẢI PHÁP</div>
+    <h2>Bảo vệ đất hôm nay – gìn giữ tương lai</h2>
+    <p>Sử dụng đất hợp lý cần sự tham gia của cơ quan quản lý, doanh nghiệp, cộng đồng và mỗi người dân.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-icon">🌳</div><h3>1. Bảo vệ và phát triển rừng</h3><p>Giữ gìn thảm thực vật, trồng cây phù hợp và hạn chế phá rừng để bảo vệ đất dốc, giảm rửa trôi và xói mòn.</p></div>
+    <div class="card"><div class="card-icon">♻️</div><h3>2. Ngăn ngừa ô nhiễm</h3><p>Thu gom và xử lý rác đúng cách; kiểm soát chất thải sản xuất; hạn chế sử dụng hóa chất nông nghiệp không cần thiết.</p></div>
+    <div class="card"><div class="card-icon">🌱</div><h3>3. Canh tác bền vững</h3><p>Luân canh cây trồng, bổ sung phân hữu cơ, che phủ đất và lựa chọn cây trồng phù hợp với thổ nhưỡng.</p></div>
+    <div class="card"><div class="card-icon">🗺️</div><h3>4. Quy hoạch sử dụng đất</h3><p>Sử dụng đất đúng mục đích, tiết kiệm và có kế hoạch; cân bằng giữa đô thị, nông nghiệp và bảo tồn thiên nhiên.</p></div>
+    <div class="card"><div class="card-icon">💧</div><h3>5. Quản lý nguồn nước</h3><p>Sử dụng nước hợp lý, cải thiện thoát nước và áp dụng biện pháp phù hợp với vùng có nguy cơ ngập úng hoặc nhiễm mặn.</p></div>
+    <div class="card"><div class="card-icon">📢</div><h3>6. Nâng cao nhận thức</h3><p>Tuyên truyền về giá trị của đất và khuyến khích cộng đồng tham gia các hoạt động bảo vệ môi trường.</p></div>
+  </div>
+  <h3 class="subheading">Học sinh có thể làm gì?</h3>
+  <div class="card"><ul class="list">
+    <li>Không vứt rác bừa bãi ở sân trường, công viên và khu vực tự nhiên.</li>
+    <li>Tham gia trồng, chăm sóc và bảo vệ cây xanh.</li>
+    <li>Không phá hoại cây cối, thảm thực vật nơi công cộng.</li>
+    <li>Tiết kiệm giấy, tái sử dụng và phân loại rác phù hợp.</li>
+    <li>Chia sẻ kiến thức bảo vệ đất với bạn bè và gia đình.</li>
+    <li>Báo cho người lớn khi thấy tình trạng đổ chất thải gây ô nhiễm.</li>
+  </ul></div>
+  <div class="callout">
+    <h3>🌏 Thông điệp của chúng ta</h3>
+    <p style="font-size:19px;color:var(--gold);font-weight:800;margin:12px 0">“ĐẤT LÀNH HÔM NAY – TƯƠNG LAI XANH NGÀY MAI”</p>
+    <p>Mỗi mảnh đất được gìn giữ là một phần thiên nhiên được bảo vệ. Hãy bắt đầu từ những hành động nhỏ để góp phần xây dựng Đà Nẵng xanh, sạch và phát triển bền vững.</p>
+  </div>
+</section>
+
+<!-- 7 GAME -->
+<section class="page" id="game">
+  <div class="heading">
+    <div class="kicker">07 / GÓC TRÒ CHƠI</div>
+    <h2>Nhà thám hiểm thổ nhưỡng</h2>
+    <p>10 câu hỏi kiểm tra kiến thức về tài nguyên đất Đà Nẵng. Mỗi câu đúng được 10 điểm!</p>
+  </div>
+  <div class="game">
+    <div class="game-top"><span id="qNumber">CÂU 01 / 10</span><span>🏆 <span id="score">0</span> điểm</span></div>
+    <div class="progress"><div id="progress"></div></div>
+    <div id="questionArea">
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="game-bottom">
+        <span id="answered" style="font-size:10px;color:var(--muted)">Hãy chọn một đáp án.</span>
+        <button id="nextBtn" onclick="nextQuestion()" disabled>Câu tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 VE NHOM -->
+<section class="page" id="team">
+  <div class="heading">
+    <div class="kicker">08 / VỀ NHÓM</div>
+    <h2>Những người thực hiện dự án</h2>
+    <p>Một sản phẩm được tạo nên từ sự hợp tác, tìm hiểu và đóng góp của các thành viên.</p>
+  </div>
+  <div class="team-intro">
+    <div style="font-size:35px">🌱</div>
+    <h3>Đất lành Đà Nẵng</h3>
+    <p>Dự án tìm hiểu tài nguyên đất – Nội dung giáo dục địa phương lớp 7</p>
+    <div class="team-number">05 THÀNH VIÊN • 01 HÀNH TRÌNH KHÁM PHÁ</div>
+  </div>
+  <div class="grid">
+    <div class="card team-card leader">
+      <span class="leader-badge">★ NHÓM TRƯỞNG</span>
+      <div class="team-avatar">👑</div>
+      <h3>Phạm Trần Thủy Tiên</h3>
+      <p>Nhóm trưởng</p>
+    </div>
+    <div class="card team-card">
+      <div class="team-avatar">🌿</div>
+      <h3>Võ Hoàng Bảo Lâm</h3>
+      <p>Thành viên</p>
+    </div>
+    <div class="card team-card">
+      <div class="team-avatar">🌳</div>
+      <h3>Võ Minh Tiến</h3>
+      <p>Thành viên</p>
+    </div>
+    <div class="card team-card">
+      <div class="team-avatar">🌼</div>
+      <h3>Trương Mi Chi</h3>
+      <p>Thành viên</p>
+    </div>
+    <div class="card team-card">
+      <div class="team-avatar">🍀</div>
+      <h3>Trần Gia Hưng</h3>
+      <p>Thành viên</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Lời cảm ơn</h3>
+    <p>Nhóm xin cảm ơn thầy cô và các bạn đã dành thời gian tìm hiểu dự án. Hy vọng qua hành trình này, mỗi chúng ta sẽ hiểu hơn về giá trị của tài nguyên đất và có thêm ý thức bảo vệ môi trường sống.</p>
+  </div>
+</section>
+
+<!-- 9 NGUON -->
+<section class="page" id="sources">
+  <div class="heading">
+    <div class="kicker">09 / TÀI LIỆU THAM KHẢO</div>
+    <h2>Nguồn thông tin và tư liệu</h2>
+    <p>Các nguồn tham khảo giúp kiểm tra thông tin và tìm hiểu sâu hơn về tài nguyên đất tại địa phương.</p>
+  </div>
+  <div class="card">
+    <h3>📚 Nguồn tham khảo chính</h3>
+    <ul class="list">
+      <li><a style="color:var(--green2);text-decoration:underline" href="https://cttdt.danangportal.gov.vn/vi/web/dng/w/hien-trang-tai-nguyen-thien-nhien" target="_blank">Cổng thông tin điện tử thành phố Đà Nẵng – Hiện trạng tài nguyên thiên nhiên.</a></li>
+      <li><a style="color:var(--green2);text-decoration:underline" href="https://cttdt.danangportal.gov.vn/vi/web/dng/w/tong-quan-ve-thanh-pho-da-nang" target="_blank">Cổng thông tin điện tử thành phố Đà Nẵng – Tổng quan thành phố.</a></li>
+      <li><a style="color:var(--green2);text-decoration:underline" href="https://cttdt.danangportal.gov.vn/en/web/dng/dieu-kien-tu-nhien" target="_blank">Cổng thông tin điện tử thành phố Đà Nẵng – Điều kiện tự nhiên.</a></li>
+      <li><a style="color:var(--green2);text-decoration:underline" href="https://xaydungchinhsach.chinhphu.vn/" target="_blank">Cổng thông tin Chính phủ – Thông tin về sắp xếp đơn vị hành chính.</a></li>
+    </ul>
+  </div>
+  <div class="info"><b>📌 Lưu ý:</b> Khi hoàn thiện dự án, nhóm nên đối chiếu thêm với tài liệu giáo dục địa phương lớp 7 do giáo viên cung cấp. Một số tài liệu cũ có thể sử dụng địa giới Đà Nẵng trước ngày 1/7/2025.</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <h3>Đất lành Đà Nẵng</h3>
+  <p>Khám phá tài nguyên đất • Trân trọng thiên nhiên • Hành động vì tương lai</p>
+  <p style="margin-top:14px">Dự án Nội dung giáo dục địa phương • Lớp 7</p>
+  <p>Thực hiện bởi nhóm 5 thành viên</p>
+  <p>© 2026</p>
+</footer>
+
+<script>
+/* CHUYỂN TRANG */
+function go(id){
+  document.querySelectorAll('.page').forEach(page=>page.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.remove('active'));
+
+  const page=document.getElementById(id);
+  if(page) page.classList.add('active');
+
+  const nav=document.querySelector(`[data-id="${id}"]`);
+  if(nav) nav.classList.add('active');
+
+  document.getElementById('hero').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* NGÂN HÀNG CÂU HỎI */
+const questions=[
+ {q:"Thành phố Đà Nẵng mới được hình thành trên cơ sở hợp nhất với địa phương nào?",a:["Thừa Thiên Huế","Quảng Nam","Quảng Ngãi","Quảng Bình"],c:1,e:"Thành phố Đà Nẵng mới được hình thành từ thành phố Đà Nẵng và tỉnh Quảng Nam."},
+ {q:"Nhóm đất nào có diện tích lớn nhất trong bảng thống kê được giới thiệu?",a:["Đất phù sa","Đất cồn cát","Đất đỏ vàng","Đất đen"],c:2,e:"Đất đỏ vàng có diện tích thống kê 865.671 ha."},
+ {q:"Đất phù sa thường được hình thành từ quá trình nào?",a:["Sông vận chuyển và bồi đắp vật liệu","Gió thổi cát bay","Muối kết tinh","Đá tan chảy"],c:0,e:"Đất phù sa được hình thành từ vật liệu do sông vận chuyển và bồi đắp."},
+ {q:"Đất cồn cát ven biển thường có đặc điểm nào?",a:["Giữ nước rất tốt","Nhiều hạt cát, thoát nước nhanh","Luôn chứa nhiều mùn","Không chịu ảnh hưởng của gió"],c:1,e:"Đất cát thường thoát nước nhanh và giữ nước, chất dinh dưỡng kém hơn nhiều loại đất khác."},
+ {q:"Vai trò của đất trong nông nghiệp là gì?",a:["Cung cấp môi trường cho cây trồng","Tạo ánh sáng mặt trời","Thay thế hoàn toàn nguồn nước","Ngăn mọi thiên tai"],c:0,e:"Đất cung cấp môi trường và chất dinh dưỡng để cây trồng sinh trưởng."},
+ {q:"Điều gì có thể làm tăng nguy cơ xói mòn đất ở vùng đồi núi?",a:["Bảo vệ thảm thực vật","Trồng cây che phủ đất","Phá rừng và mưa lớn trên địa hình dốc","Bổ sung chất hữu cơ"],c:2,e:"Khi thảm thực vật bị mất, đất dễ bị nước mưa rửa trôi, đặc biệt ở nơi có địa hình dốc."},
+ {q:"Hoạt động nào có nguy cơ gây ô nhiễm đất?",a:["Phân loại rác","Đổ chất thải chưa xử lý ra môi trường","Trồng cây xanh","Ủ phân hữu cơ đúng cách"],c:1,e:"Chất thải chưa được xử lý có thể đưa các chất gây ô nhiễm vào đất."},
+ {q:"Biện pháp nào giúp hạn chế xói mòn đất?",a:["Chặt bỏ cây trên sườn dốc","Để đất trống mùa mưa","Trồng cây và duy trì thảm thực vật","Đổ rác xuống khe suối"],c:2,e:"Cây và thảm thực vật giúp che phủ, giữ đất và hạn chế tác động của nước mưa."},
+ {q:"Đâu là cách sử dụng đất hợp lý?",a:["Sử dụng đúng mục đích và phù hợp tự nhiên","Lạm dụng hóa chất","Lấn chiếm đất tự nhiên","Đốt bỏ thảm thực vật"],c:0,e:"Sử dụng đất cần tiết kiệm, đúng mục đích và phù hợp với đặc điểm từng khu vực."},
+ {q:"Học sinh có thể bảo vệ tài nguyên đất bằng cách nào?",a:["Vứt rác ở bãi đất trống","Phá hoại cây xanh","Trồng cây, giữ vệ sinh và tuyên truyền","Đổ hóa chất xuống đất"],c:2,e:"Trồng cây, giữ vệ sinh và tuyên truyền đều góp phần bảo vệ tài nguyên đất."}
+];
+
+let current=0,score=0,locked=false;
+
+function loadQuestion(){
+  locked=false;
+  const q=questions[current];
+  document.getElementById('qNumber').textContent=`CÂU ${String(current+1).padStart(2,'0')} / ${questions.length}`;
+  document.getElementById('score').textContent=score;
+  document.getElementById('progress').style.width=(current/questions.length*100)+'%';
+  document.getElementById('questionText').textContent=q.q;
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('answered').textContent='Hãy chọn một đáp án.';
+  document.getElementById('nextBtn').disabled=true;
+  document.getElementById('nextBtn').textContent=current===questions.length-1?'Xem kết quả →':'Câu tiếp theo →';
+
+  const area=document.getElementById('answers');
+  area.innerHTML='';
+  q.a.forEach((answer,index)=>{
+    const btn=document.createElement('button');
+    btn.className='answer';
+    btn.textContent=String.fromCharCode(65+index)+'. '+answer;
+    btn.onclick=()=>choose(index);
+    area.appendChild(btn);
+  });
+}
+
+function choose(index){
+  if(locked)return;
+  locked=true;
+  const q=questions[current];
+  const buttons=document.querySelectorAll('.answer');
+  buttons.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.c)btn.classList.add('correct');
+    if(i===index && i!==q.c)btn.classList.add('wrong');
+  });
+  const feedback=document.getElementById('feedback');
+  if(index===q.c){
+    score+=10;
+    feedback.innerHTML='<b>🎉 Chính xác! +10 điểm</b><br>'+q.e;
+  }else{
+    feedback.innerHTML='<b>Chưa chính xác!</b><br>'+q.e;
+  }
+  feedback.classList.add('show');
+  document.getElementById('score').textContent=score;
+  document.getElementById('answered').textContent='Bạn đã hoàn thành câu hỏi này.';
+  document.getElementById('nextBtn').disabled=false;
+}
+
+function nextQuestion(){
+  if(!locked)return;
+  current++;
+  if(current<questions.length){
+    loadQuestion();
+  }else{
+    finishGame();
+  }
+}
+
+function finishGame(){
+  document.getElementById('progress').style.width='100%';
+  let message='';
+  if(score===100)message='Xuất sắc! Bạn là nhà thám hiểm thổ nhưỡng thực thụ!';
+  else if(score>=80)message='Rất tốt! Bạn đã nắm khá vững kiến thức.';
+  else if(score>=60)message='Khá tốt! Hãy xem lại một vài phần nhé.';
+  else message='Hãy khám phá lại các mục kiến thức rồi thử sức lần nữa!';
+  document.getElementById('questionArea').innerHTML=`
+    <div class="score-result">
+      <div style="font-size:42px">🏆</div>
+      <h3>Hoàn thành thử thách!</h3>
+      <div class="score-number">${score}/100</div>
+      <p>${message}</p>
+      <button class="restart" onclick="restartGame()">↻ Chơi lại từ đầu</button>
+    </div>`;
+}
+function restartGame(){
+  current=0;score=0;
+  document.getElementById('questionArea').innerHTML=`
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="game-bottom">
+      <span id="answered" style="font-size:10px;color:var(--muted)">Hãy chọn một đáp án.</span>
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Câu tiếp theo →</button>
+    </div>`;
+  loadQuestion();
+}
+loadQuestion();
+</script>
+</body>
+</html>
